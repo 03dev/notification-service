@@ -1,0 +1,3 @@
+npx prisma migrate dev --name add_feature =	Creates and applies a database migration during development.
+npx prisma generate	Generates = Prisma Client from your schema.
+npx prisma migrate status =	Checks migration status.
