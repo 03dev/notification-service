@@ -9,7 +9,7 @@ class LikeService {
     const post = await postRepository.getPostById(postId);
 
     if (!post) {
-      throw new NotFoundError("Post not exists.");
+      throw new NotFoundError("Post not exists");
     }
 
     const existingLike = await likeRepository.getLikeByPostIdAndUserId(
@@ -49,7 +49,7 @@ class LikeService {
     );
 
     if (!existingLike) {
-      throw new ConflictError("You haven't liked this post.");
+      throw new ConflictError("You haven't liked this post");
     }
 
     return likeRepository.deleteLike(postId, userId);
@@ -59,7 +59,7 @@ class LikeService {
     const post = await postRepository.getPostById(postId);
 
     if (!post) {
-      throw new NotFoundError("Post not exists.");
+      throw new NotFoundError("Post not exists");
     }
 
     return likeRepository.getLikesByPostId(postId);

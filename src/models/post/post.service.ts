@@ -25,7 +25,7 @@ class PostService {
         const post = await postRepository.getPostById(postId);
 
         if (!post) {
-            throw new NotFoundError("Post not exists.");
+            throw new NotFoundError("Post not exists");
         }
 
         return post;

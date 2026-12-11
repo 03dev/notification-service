@@ -29,7 +29,7 @@ class CommentRepository {
     }
 
     deleteComment = async (id: string, userId: string) => {
-        await prisma.comment.deleteMany({
+        return await prisma.comment.deleteMany({
             where: {
                 id,
                 userId

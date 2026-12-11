@@ -2,7 +2,7 @@ import { prisma } from "../../config/prisma.js";
 
 class LikeRepository {
     createLike = async (postId: string, userId: string) => {
-        await prisma.like.create({
+        return await prisma.like.create({
             data: {
                 postId,
                 userId
@@ -19,7 +19,7 @@ class LikeRepository {
     }
 
     deleteLike = async (postId: string, userId: string) => {
-        await prisma.like.deleteMany({
+        return await prisma.like.deleteMany({
             where: {
                 postId,
                 userId

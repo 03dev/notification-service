@@ -25,7 +25,7 @@ class NotificationService {
 
     if (targetType === null || targetId === null) {
       throw new BadRequestError(
-        "Targettype and targetId must be provided toegether.",
+        "targetType and targetId must be provided together",
       );
     }
 
@@ -90,7 +90,7 @@ class NotificationService {
     const user = await userRepository.getUserById(userId);
 
     if (!user) {
-      throw new NotFoundError("User not found.");
+      throw new NotFoundError("User not found");
     }
 
     const notification = await notificationRepository.getNotificationById(
@@ -98,7 +98,7 @@ class NotificationService {
       userId,
     );
     if (!notification) {
-      throw new NotFoundError("Notification not found.");
+      throw new NotFoundError("Notification not found");
     }
 
     const result = await notificationRepository.markAsRead(
@@ -107,7 +107,7 @@ class NotificationService {
     );
 
     if (result.count === 0) {
-      throw new NotFoundError("Notification not found.");
+      throw new NotFoundError("Notification not found");
     }
   }
 
@@ -115,17 +115,17 @@ class NotificationService {
     const user = await userRepository.getUserById(userId);
 
     if (!user) {
-      throw new NotFoundError("User not found.");
+      throw new NotFoundError("User not found");
     }
 
-    await notificationRepository.markAllAsRead(userId);
+    return await notificationRepository.markAllAsRead(userId);
   }
 
   async deleteNotification(notificationId: string, userId: string) {
     const user = await userRepository.getUserById(userId);
 
     if (!user) {
-      throw new NotFoundError("User not found.");
+      throw new NotFoundError("User not found");
     }
 
     const notification = await notificationRepository.getNotificationById(
@@ -133,7 +133,7 @@ class NotificationService {
       userId,
     );
     if (!notification) {
-      throw new NotFoundError("Notification not found.");
+      throw new NotFoundError("Notification not found");
     }
 
     const result = await notificationRepository.deleteNotification(

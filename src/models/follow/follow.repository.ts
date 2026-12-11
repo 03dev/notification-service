@@ -11,7 +11,7 @@ class FollowRepository {
     }
 
     deleteFollow = async (followerId: string, followingId: string) => {
-        await prisma.follow.deleteMany({
+        return await prisma.follow.deleteMany({
             where: {
                 followerId,
                 followingId

@@ -2,7 +2,7 @@ import { Request, Response, NextFunction } from "express";
 import { AppError } from "../errors/AppError.js";
 import { env } from "../config/env.js";
 import { ConflictError } from "../errors/ConflictError.js";
-import { Prisma } from "@prisma/client";
+import { Prisma } from "../generated/prisma/client.js";
 import { NotFoundError } from "../errors/NotFoundError.js";
 
 export const errorMiddleware = (
