@@ -24,8 +24,8 @@ class CommentService {
 
     if (postExists.userId !== userId) {
       await notificationService.createNotificationIfNeeded(
-        comment.userId,
         postExists.userId,
+        comment.userId,
         "POST_COMMENT",
         "COMMENT",
         comment.id,

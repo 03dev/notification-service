@@ -8,8 +8,8 @@ import { authenticate } from "../../middlewares/auth.middleware";
 const router = Router();
 
 router.get("/", authenticate, asyncHandler(getAllNotifications));
-router.post("/", authenticate, asyncHandler(markAllAsRead));
-router.get("/:id", authenticate, validate({ params: notificationParamsSchema }), asyncHandler(markAsRead));
+router.patch("/", authenticate, asyncHandler(markAllAsRead));
+router.patch("/:id", authenticate, validate({ params: notificationParamsSchema }), asyncHandler(markAsRead));
 router.delete("/:id", authenticate, validate({ params: notificationParamsSchema }), asyncHandler(deleteNotification));
 
 export default router;

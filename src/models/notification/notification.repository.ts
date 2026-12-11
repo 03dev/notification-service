@@ -24,7 +24,7 @@ class NotificationRepository {
         return prisma.notification.findFirst({
             where: {
                 id,
-                actorId: userId
+                recipientId: userId
             }
         });
     }
